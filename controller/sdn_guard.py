@@ -28,10 +28,10 @@ class SDNGuard(object):
         self.blocked_macs.add(mac_str)
 
         msg = of.ofp_flow_mod()
-        msg.priority = 100
-        msg.match.dl_src = EthAddr(mac_str)
+        msg.command = of.OFPFC_ADD
+        msg.priority = 65535
+        msg.match = of.ofp_match(dl_src=EthAddr(mac_str))
         msg.hard_timeout = self.block_duration
-        # Aucune action ajoutée => OpenFlow DROP tous les paquets de cette MAC
         connection.send(msg)
         log.warning("[BLOCAGE OPENFLOW] MAC %s bloquée pendant %ss | Raison : %s",
                     mac_str, self.block_duration, reason)
