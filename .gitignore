@@ -1,0 +1,3 @@
+pox/
+*.log
+__pycache__/
